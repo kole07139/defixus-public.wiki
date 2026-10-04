@@ -1,4 +1,4 @@
-# Verification and Security Model
+# Verification and Security
 
 ## Join verification flow
 
