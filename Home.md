@@ -9,9 +9,6 @@ Defixus is a Fabric client-and-server mod for checking client-reported mod and r
 - [[Verification-and-Security]] — verification flow, hashes, decisions, and limitations.
 - [[Discord-Integration]] — event webhooks and runtime console forwarding.
 - [[Commands-and-Statistics]] — operator commands and stored reports.
-- [[Compatibility-and-Mappings]] — Minecraft targets, dependencies, mappings, and mixins.
-- [[Development-and-Branches]] — repository layout, branch policy, releases, and documentation.
-- [[Issue-Tracker]] — filing actionable bug reports and managing GitHub labels.
 
 Release history and version changes are tracked in the repository's `CHANGELOG.md`.
 
