@@ -1,17 +1,16 @@
 # Defixus Wiki
 
-Defixus is a Fabric client-and-server mod for checking client-reported mod and resource-pack inventories against server rules. It also provides resource-pack change monitoring, operator/command notifications, Discord webhooks, and persistent statistics.
+Defixus helps Minecraft SMP communities define client-resource rules, prepare required mods and packs, inspect online clients and keep administration visible. This documentation describes Defixus 1.1.0-beta.1 for Minecraft 1.21.11, 26.1.x, 26.2 and 26.3, with a shared Fabric/Quilt JAR and separate NeoForge JARs.
 
 ## Pages
 
-- [[Installation]] — compatible Minecraft builds and client/server setup.
-- [[Server-Configuration]] — lists, verification switches, migration, and reload.
-- [[Verification-and-Security]] — verification flow, hashes, decisions, and limitations.
-- [[Discord-Integration]] — event webhooks and runtime console forwarding.
-- [[Commands-and-Statistics]] — operator commands and stored reports.
-
-Release history and version changes are tracked in the repository's `CHANGELOG.md`.
+- [Installation](Installation.md) — dependencies, player setup, required-resource preparation and restart.
+- [Server Configuration](Server-Configuration.md) — Allowlist, Checklist, Denylist, Mustlist, defaults, migration and reload.
+- [Permissions](Permissions.md) — command access, staff exemptions and precise bypass scope.
+- [Verification and Security](Verification-and-Security.md) — decision order, hashes, multiplayer preview and limitations.
+- [Discord Integration](Discord-Integration.md) — personal application setup, shared two-way console and independent event alerts.
+- [Commands and Statistics](Commands-and-Statistics.md) — scans, downloads, paginated reports, panel and stored data.
 
 ## Important security limitation
 
-Defixus receives mod names, versions, hashes, resource-pack information, and the Minecraft version from the client. A modified client can always falsify its mods, so comparing the hashes is always a thing you should do for better security. That's why I implemented graylists in Defixus and not just a classical Whitelist / Blacklist mod-id system. Treat Defixus verification as a useful policy/enforcement signal, not proof that a hostile client is honest or a replacement for server-side gameplay anti-cheat like Vulkan, which I suggest you to use to decrease probabilities to let in hacked clients. `block-pack-change` affects the normal client interface and reported changes; it does not make a hostile client trustworthy.
+Client IDs, versions, hashes and pack reports can be falsified by a modified client. Checklist and Mustlist compare reported fingerprints with trusted references; they do not prove runtime honesty. Allowlist intentionally approves identifiers without enforcing file bytes. Use Defixus alongside suitable server-side gameplay checks and read the [security model](Verification-and-Security.md). A runtime anti-cheat based on behaviour is also in development inside defixus.
